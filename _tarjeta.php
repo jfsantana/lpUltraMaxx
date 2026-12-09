@@ -208,8 +208,8 @@ details[open] summary .chev{transform:rotate(90deg)}
 .sede{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.1)}
 .sede b{display:block;font-size:.9rem;font-weight:600}
 .sede small{font-size:.74rem;color:var(--muted);line-height:1.3;display:block}
-.sede a{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(244,196,20,.14);color:var(--yellow);border:1px solid rgba(244,196,20,.3);transition:transform .25s var(--ease),background .25s}
-.sede a:hover{background:var(--yellow);color:var(--navy);transform:scale(1.1)}
+.sede a{flex:none;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap;background:var(--yellow);color:var(--navy);box-shadow:0 6px 14px -6px rgba(244,196,20,.6);transition:transform .25s var(--ease),box-shadow .25s}
+.sede a:hover,.sede a:active{transform:scale(1.05)}
 .horario{margin-top:12px;font-size:.76rem;color:var(--muted);line-height:1.5;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.18)}
 
 .ig .ic{background:radial-gradient(circle at 30% 107%,#fdf497 0,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%);color:#fff;border:0}
@@ -240,7 +240,29 @@ details[open] summary .chev{transform:rotate(90deg)}
 .ig-fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(253,89,73,.8);animation:ring 2.4s infinite}
 @keyframes fabIn{from{opacity:0;transform:scale(.4) translateY(30px)}}
 
+/* invitación animada en Sucursales: un carro llega a la ubicación */
+details{position:relative}
+summary{padding-bottom:40px}
+details[open] summary{padding-bottom:14px}
+details[open] .road{display:none}
+.tx small.tap{color:var(--yellow);font-weight:600}
+.road{position:absolute;left:16px;right:16px;bottom:10px;height:24px;pointer-events:none;overflow:hidden}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:3px;border-top:2px dashed rgba(255,255,255,.28)}
+.car{position:absolute;bottom:4px;left:-46px;width:40px;animation:drive 7s var(--ease) infinite}
+.car svg{width:100%;height:auto;overflow:visible}
+.car .wheel{transform-box:fill-box;transform-origin:center;animation:spin .5s linear infinite}
+@keyframes drive{0%{left:-46px}38%{left:calc(100% - 92px)}86%{left:calc(100% - 92px);opacity:1}100%{left:calc(100% - 92px);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pin{position:absolute;right:22px;bottom:4px;width:16px;color:var(--yellow);transform-origin:50% 100%;animation:pinDrop 7s infinite}
+@keyframes pinDrop{0%,32%{opacity:0;transform:translateY(-14px) scale(.6)}40%{opacity:1;transform:translateY(0) scale(1.15)}46%,86%{opacity:1;transform:scale(1)}100%{opacity:0}}
+.visit{position:absolute;left:0;bottom:6px;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);animation:visit 7s infinite;opacity:0}
+@keyframes visit{0%,40%{opacity:0;transform:translateY(4px)}48%,86%{opacity:1;transform:none}100%{opacity:0}}
+summary .chev{width:30px;height:30px;padding:6px;border-radius:50%;background:var(--yellow);color:var(--navy);opacity:1;position:relative;flex:none}
+summary .chev::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--yellow);animation:ring 2.2s infinite}
+details[open] summary .chev::after{display:none}
+
 @media (prefers-reduced-motion:reduce){
+  .car{animation:none;left:calc(100% - 92px)}.pin,.visit{animation:none;opacity:1}
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
   .marquee{overflow-x:auto}.track{animation:none}
 }
@@ -322,8 +344,13 @@ details[open] summary .chev{transform:rotate(90deg)}
   <details class="reveal">
     <summary>
       <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
-      <span class="tx"><b>Sucursales y plantas</b><small>2 plantas · 5 tiendas propias · 2 franquicias</small></span>
+      <span class="tx"><b>Visítanos</b><small class="tap">Llega rápido con el mapa</small></span>
       <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    <span class="road" aria-hidden="true">
+      <span class="car"><svg viewBox="0 0 60 30"><path d="M4 20v-5l6-1 6-8h20l8 8h10a4 4 0 0 1 4 4v2H4Z" fill="#f4c414"/><path d="M18 8h8v6h-12l4-6Zm11 0h6l6 6H29V8Z" fill="#00205b" opacity=".75"/><circle class="wheel" cx="17" cy="22" r="5" fill="#00205b" stroke="#fff" stroke-width="1.5"/><circle class="wheel" cx="47" cy="22" r="5" fill="#00205b" stroke="#fff" stroke-width="1.5"/></svg></span>
+      <span class="visit">¡Te esperamos!</span>
+      <svg class="pin" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+    </span>
     </summary>
     <div class="sedes">
       <?php foreach ($sedes as $grupo): ?>
@@ -331,13 +358,14 @@ details[open] summary .chev{transform:rotate(90deg)}
         <?php foreach ($grupo[1] as $s): ?>
           <div class="sede">
             <div><b><?= h($s[0]) ?></b><small><?= h($s[1]) ?></small></div>
-            <a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode('UltraMaxx ' . $s[0] . ', ' . $s[1]) ?>" target="_blank" rel="noopener" aria-label="Cómo llegar a <?= h($s[0]) ?>">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode('UltraMaxx ' . $s[0] . ', ' . $s[1]) ?>" target="_blank" rel="noopener" aria-label="Cómo llegar a <?= h($s[0]) ?> en Google Maps">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Cómo llegar
             </a>
           </div>
         <?php endforeach; ?>
       <?php endforeach; ?>
-      <p class="horario"><b>Tiendas:</b> lunes a viernes, 8:00 a. m. a 5:00 p. m., y sábados hasta la 1:00 p. m.<br><b>Planta:</b> lunes a viernes, 8:00 a. m. a 4:00 p. m.</p>
+      <p class="horario"><svg style="display:inline;vertical-align:-2px" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> <b>Tiendas:</b> lunes a viernes, 8:00 a. m. a 5:00 p. m., y sábados hasta la 1:00 p. m.<br><b>Planta:</b> lunes a viernes, 8:00 a. m. a 4:00 p. m.</p>
     </div>
   </details>
 
