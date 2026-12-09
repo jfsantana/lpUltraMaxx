@@ -1,0 +1,14 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Peñaloza;Yenny;;;
+FN:Yenny Peñaloza
+ORG:UltraMaxx;Químicos UltraMaxx
+TEL;TYPE=CELL,VOICE,PREF:+584241653991
+TEL;TYPE=WORK,VOICE:+584241653991
+EMAIL;TYPE=INTERNET,PREF:yennyrossy1720@gmail.com
+EMAIL;TYPE=INTERNET,WORK:administrador@quimicosultramaxx.com.ve
+URL;TYPE=WORK:https://quimicosultramaxx.com.ve/
+URL;TYPE=Instagram:https://www.instagram.com/quimicosultramaxx/
+ADR;TYPE=WORK:;;Caricuao UD1\, Av. Carrasquel\, local N.º 11;Caracas;;;Venezuela
+NOTE:De la química a tu hogar y empresa. UltraMaxx - Caracas y Aragua.
+END:VCARD
