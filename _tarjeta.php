@@ -4,7 +4,7 @@
  * Cada carpeta (jose/, yohander/, yenny/) define $persona y hace require de este archivo.
  * Un solo diseño = un solo lugar donde corregir.
  */
-if (!isset($persona)) { http_response_code(404); exit; }
+if (!isset($persona)) { header('Location: https://quimicosultramaxx.com.ve/', true, 302); exit; }
 
 function h($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 
@@ -182,9 +182,8 @@ a{color:inherit;text-decoration:none}
 .btn.primary .ic::before{content:"";position:absolute;inset:-4px;border-radius:17px;border:2px solid rgba(0,32,91,.35);animation:ring 2.4s infinite}
 @keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:11px}
-.duo .btn{flex-direction:column;align-items:flex-start;gap:10px;padding:14px}
-.duo .ic{width:40px;height:40px;border-radius:12px}
+.duo{display:grid;grid-template-columns:1fr;gap:11px}
+.duo .tx small{white-space:normal;overflow-wrap:anywhere}
 
 /* carrusel de productos */
 .ver-todos{text-align:center;margin:12px 0 16px}
